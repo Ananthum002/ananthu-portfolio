@@ -39,17 +39,18 @@
     </div>
   </div>
   <div class="hero-visual reveal right">
-    <div class="terminal">
-      <div class="term-bar"><i></i><i></i><i></i><span>rhel-lab-01</span></div>
-      <pre><span class="c"># grow a live volume, no downtime</span>
-<span class="p">$</span> lvextend -r -L +2G /dev/vg_data/lv_web
-<span class="c"># fix SELinux the right way</span>
-<span class="p">$</span> semanage fcontext -a -t httpd_sys_content_t "/web(/.*)?"
-<span class="p">$</span> restorecon -Rv /web
-<span class="c"># forward traffic through firewalld</span>
-<span class="p">$</span> firewall-cmd --add-forward-port=port=8080:proto=tcp:toport=80
-<span class="p">$</span> getenforce
-Enforcing</pre>
+    <div class="lab-card">
+      <div class="lab-head">
+        <div><p>Latest project</p><h3>RHEL server hardening lab</h3></div>
+        <time>Jun 2026</time>
+      </div>
+      <ul class="lab-list">
+        <li><i class="fas fa-hard-drive"></i><div><strong>Storage</strong><span>LVM volume grown live with zero downtime</span></div></li>
+        <li><i class="fas fa-shield-halved"></i><div><strong>Access control</strong><span>Apache running under SELinux enforcing mode</span></div></li>
+        <li><i class="fas fa-fire-flame-curved"></i><div><strong>Firewall</strong><span>firewalld zones and TCP port forwarding</span></div></li>
+        <li><i class="fas fa-network-wired"></i><div><strong>Networking</strong><span>Two-node lab with static addressing</span></div></li>
+      </ul>
+      <a href="#projects" class="lab-link">See project details <i class="fas fa-arrow-right"></i></a>
     </div>
   </div>
 </section>
