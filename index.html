@@ -61,7 +61,7 @@
     <div class="about-grid reveal fade-up">
       <div class="about-text">
         <p>I completed my <strong>Master of Computer Applications</strong> at CHMM College for Advanced Studies (2024–2026). I'm comfortable on the Linux command line, reading logs, and troubleshooting networking problems, and I write Python and Bash to automate the repetitive parts.</p>
-        <p>My most recent project is a two-node RHEL lab covering LVM storage, SELinux, Apache and firewalld. My research work looks at access control for data in cloud storage. I'm looking for a role in infrastructure, cloud operations or DevSecOps where I can keep learning on real systems.</p>
+        <p>My recent projects include a two-node RHEL lab covering LVM storage, SELinux, Apache and firewalld, and a web application deployed on AWS with Nginx and HTTPS. My research work looks at access control for data in cloud storage. I'm looking for a role in infrastructure, cloud operations or DevSecOps where I can keep learning on real systems.</p>
       </div>
       <ul class="traits">
         <li><i class="fas fa-magnifying-glass-chart"></i> Analytical, with attention to detail</li>
@@ -79,11 +79,11 @@
     <div class="skills-grid">
       <div class="skill-category reveal fade-up card">
         <h3><i class="fab fa-linux"></i> Operating systems</h3>
-        <ul class="skill-list"><li>Linux (Ubuntu, CentOS/RHEL)</li><li>Command-line administration</li><li>Windows</li></ul>
+        <ul class="skill-list"><li>Linux (Ubuntu, CentOS/RHEL, Amazon Linux)</li><li>Command-line administration</li><li>Windows</li></ul>
       </div>
       <div class="skill-category reveal fade-up card">
         <h3><i class="fas fa-network-wired"></i> Networking</h3>
-        <ul class="skill-list"><li>IP addressing, TCP/IP</li><li>DNS, HTTP/HTTPS</li><li>Firewalls (firewalld)</li></ul>
+        <ul class="skill-list"><li>IP addressing, TCP/IP</li><li>DNS, HTTP/HTTPS</li><li>Firewalls (firewalld, AWS security groups)</li></ul>
       </div>
       <div class="skill-category reveal fade-up card">
         <h3><i class="fas fa-server"></i> System administration</h3>
@@ -91,7 +91,7 @@
       </div>
       <div class="skill-category reveal fade-up card">
         <h3><i class="fab fa-aws"></i> Cloud and DevOps</h3>
-        <ul class="skill-list"><li>AWS fundamentals</li><li>Docker fundamentals</li></ul>
+        <ul class="skill-list"><li>AWS (EC2, security groups, DNS)</li><li>Nginx, Gunicorn, HTTPS (Let's Encrypt)</li><li>Git/GitHub, Docker fundamentals</li></ul>
       </div>
       <div class="skill-category reveal fade-up card">
         <h3><i class="fas fa-terminal"></i> Scripting</h3>
@@ -109,6 +109,16 @@
   <div class="container">
     <div class="section-header reveal"><h2>Projects</h2></div>
     <div class="projects-grid">
+      <article class="project-card reveal fade-up card">
+        <div class="project-meta"><i class="fab fa-aws project-icon"></i><time>Oct 2026</time></div>
+        <h3>Secure website deployment on AWS</h3>
+        <ul>
+          <li>Deployed a Python web application as a public website on an AWS EC2 Amazon Linux 2023 instance, pulling code from GitHub and running it under systemd and Gunicorn so it starts on boot and restarts after failures.</li>
+          <li>Configured Nginx as a reverse proxy and an AWS security group that exposes only ports 80 and 443, with SSH limited to a single IP and key-based login.</li>
+          <li>Enabled HTTPS with a Let's Encrypt certificate and automated renewal through Certbot and cron, with an HTTP-to-HTTPS redirect and password-protected access.</li>
+        </ul>
+        <div class="tech-stack"><span>AWS EC2</span><span>Nginx</span><span>Gunicorn</span><span>systemd</span><span>Let's Encrypt</span><span>Git</span></div>
+      </article>
       <article class="project-card reveal fade-up card">
         <div class="project-meta"><i class="fas fa-shield-halved project-icon"></i><time>Jun 2026</time></div>
         <h3>RHEL server hardening and storage lab</h3>
