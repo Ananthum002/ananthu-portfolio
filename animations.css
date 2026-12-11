@@ -1,49 +1,288 @@
-/* animations.css — load after style.css */
+(() => {
+  'use strict';
 
-/* Scroll progress */
-.scroll-progress{position:fixed;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--green));transform-origin:0 50%;transform:scaleX(0);z-index:1100}
+  function initAnimations() {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const hero = document.querySelector('.hero');
+    const visual = document.querySelector('.hero-visual');
 
-/* Network canvas spans the full width behind the hero */
-.hero{position:relative;isolation:isolate}
-.net-bg{position:absolute;top:0;left:50%;width:100vw;height:100%;transform:translateX(-50%);z-index:-1;pointer-events:none;
-  -webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent);mask-image:linear-gradient(to bottom,#000 70%,transparent)}
+    // 1. Scroll progress indicator
+    const progressBar = document.createElement('div');
+    progressBar.className = 'scroll-progress';
+    progressBar.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(progressBar);
 
-/* Live status dot on the role line */
-.role{display:flex;align-items:center;gap:.6rem;transition:opacity .3s,transform .3s}
-.role::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(74,222,128,.6);animation:pulse 2s infinite;flex-shrink:0}
-.role.swap{opacity:0;transform:translateY(-6px)}
-@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+    let scrollTicking = false;
+    const updateProgress = () => {
+      const doc = document.documentElement;
+      const maxScroll = doc.scrollHeight - window.innerHeight;
+      const progress = maxScroll > 0 ? doc.scrollTop / maxScroll : 0;
+      progressBar.style.transform = `scaleX(${Math.min(1, Math.max(0, progress))})`;
+      scrollTicking = false;
+    };
+    window.addEventListener('scroll', () => {
+      if (!scrollTicking) {
+        window.requestAnimationFrame(updateProgress);
+        scrollTicking = true;
+      }
+    }, { passive: true });
+    updateProgress();
 
-/* Terminal */
-.hero-visual{display:grid;gap:1.25rem}
-.terminal{background:#070b14;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.4)}
-.term-bar{display:flex;align-items:center;gap:.4rem;padding:.6rem .9rem;border-bottom:1px solid var(--line);background:var(--surface)}
-.term-bar i{width:10px;height:10px;border-radius:50%;background:#ff5f57}
-.term-bar i:nth-child(2){background:#febc2e}.term-bar i:nth-child(3){background:#28c840}
-.term-bar span{margin-left:.6rem;font:.75rem var(--mono);color:var(--muted)}
-.term-body{font:.8rem/1.7 var(--mono);padding:1rem 1.1rem;height:13.5rem;overflow:hidden;white-space:pre-wrap;word-break:break-word;color:var(--muted)}
-.term-body .cmd{color:var(--text)}
-.term-body .cmd::before{content:'$ ';color:var(--green)}
-.term-body .ok{color:var(--green)}
-.term-body .typing::after{content:'▋';color:var(--accent);animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
+    // If the expected hero markup is absent, keep the rest of the page working.
+    if (!hero) {
+      console.warn('Animations: .hero was not found; hero effects skipped.');
+      return;
+    }
 
-/* Cards: cursor spotlight and lift */
-.card{background-image:radial-gradient(380px circle at var(--mx,-500px) var(--my,-500px),rgba(91,157,255,.09),transparent 45%)}
-.card.reveal.active{transition:opacity .6s ease,transform .35s ease,border-color .2s}
-.card.reveal.active:hover{transform:translateY(-4px);border-color:var(--accent)}
-.tech-stack span{transition:border-color .2s,color .2s}
-.project-card:hover .tech-stack span{border-color:rgba(91,157,255,.4);color:var(--text)}
+    // 2. Animated network canvas behind hero
+    const canvas = document.createElement('canvas');
+    canvas.className = 'net-bg';
+    canvas.setAttribute('aria-hidden', 'true');
+    hero.prepend(canvas);
 
-/* Lab list items light up in turn on load */
-.lab-list li{animation:rise .5s ease both}
-.lab-list li:nth-child(2){animation-delay:.15s}
-.lab-list li:nth-child(3){animation-delay:.3s}
-.lab-list li:nth-child(4){animation-delay:.45s}
-@keyframes rise{from{opacity:0;transform:translateX(12px)}}
+    const ctx = canvas.getContext('2d');
+    if (ctx) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const linkDistance = 150;
+      let width = 0, height = 0, nodes = [], packets = [];
+      let mouse = { x: -1000, y: -1000 };
+      let running = true, frameId = null;
 
-@media (max-width:768px){.term-body{height:12rem;font-size:.72rem}}
-@media (prefers-reduced-motion:reduce){
-  .role::before,.lab-list li,.term-body .typing::after{animation:none}
-  .card.reveal.active:hover{transform:none}
-}
+      function resizeCanvas() {
+        width = hero.clientWidth;
+        height = hero.clientHeight;
+        canvas.width = Math.max(1, Math.floor(width * dpr));
+        canvas.height = Math.max(1, Math.floor(height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const count = Math.max(18, Math.min(58, Math.round((width * height) / 19000)));
+        nodes = Array.from({ length: count }, (_, index) => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.28,
+          vy: (Math.random() - 0.5) * 0.28,
+          server: index % 7 === 0
+        }));
+        packets = [];
+        draw();
+      }
+
+      function draw() {
+        if (!ctx) return;
+        ctx.clearRect(0, 0, width, height);
+
+        nodes.forEach(node => {
+          if (!reduceMotion) {
+            node.x += node.vx;
+            node.y += node.vy;
+            if (node.x < 0 || node.x > width) node.vx *= -1;
+            if (node.y < 0 || node.y > height) node.vy *= -1;
+            node.x = Math.max(0, Math.min(width, node.x));
+            node.y = Math.max(0, Math.min(height, node.y));
+          }
+        });
+
+        const links = [];
+        for (let i = 0; i < nodes.length; i++) {
+          for (let j = i + 1; j < nodes.length; j++) {
+            const a = nodes[i], b = nodes[j];
+            const distance = Math.hypot(a.x - b.x, a.y - b.y);
+            if (distance < linkDistance) {
+              links.push([a, b]);
+              ctx.strokeStyle = `rgba(91,157,255,${0.2 * (1 - distance / linkDistance)})`;
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+              ctx.stroke();
+            }
+          }
+
+          const distanceToPointer = Math.hypot(nodes[i].x - mouse.x, nodes[i].y - mouse.y);
+          if (distanceToPointer < linkDistance * 1.3) {
+            ctx.strokeStyle = `rgba(74,222,128,${0.3 * (1 - distanceToPointer / (linkDistance * 1.3))})`;
+            ctx.beginPath();
+            ctx.moveTo(nodes[i].x, nodes[i].y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.stroke();
+          }
+        }
+
+        nodes.forEach(node => {
+          ctx.fillStyle = node.server ? 'rgba(91,157,255,.95)' : 'rgba(154,168,194,.6)';
+          if (node.server) {
+            ctx.fillRect(node.x - 3, node.y - 3, 6, 6);
+          } else {
+            ctx.beginPath();
+            ctx.arc(node.x, node.y, 1.7, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        });
+
+        if (!reduceMotion && links.length && packets.length < 12 && Math.random() < 0.07) {
+          const [a, b] = links[Math.floor(Math.random() * links.length)];
+          packets.push({ a, b, t: 0, speed: 0.009 + Math.random() * 0.012 });
+        }
+        packets = packets.filter(packet => (packet.t += packet.speed) < 1);
+        packets.forEach(packet => {
+          const x = packet.a.x + (packet.b.x - packet.a.x) * packet.t;
+          const y = packet.a.y + (packet.b.y - packet.a.y) * packet.t;
+          ctx.fillStyle = '#4ade80';
+          ctx.shadowColor = '#4ade80';
+          ctx.shadowBlur = 8;
+          ctx.beginPath();
+          ctx.arc(x, y, 2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.shadowBlur = 0;
+        });
+
+        if (running && !reduceMotion) frameId = window.requestAnimationFrame(draw);
+      }
+
+      function start() {
+        if (running && !reduceMotion && frameId === null) {
+          frameId = window.requestAnimationFrame(() => {
+            frameId = null;
+            draw();
+          });
+        }
+      }
+      function stop() {
+        running = false;
+        if (frameId !== null) {
+          window.cancelAnimationFrame(frameId);
+          frameId = null;
+        }
+      }
+
+      hero.addEventListener('pointermove', event => {
+        const rect = canvas.getBoundingClientRect();
+        mouse.x = event.clientX - rect.left;
+        mouse.y = event.clientY - rect.top;
+      }, { passive: true });
+      hero.addEventListener('pointerleave', () => { mouse.x = mouse.y = -1000; });
+
+      if ('IntersectionObserver' in window) {
+        const heroObserver = new IntersectionObserver(([entry]) => {
+          if (entry.isIntersecting) {
+            running = true;
+            if (frameId === null && !reduceMotion) start();
+            else draw();
+          } else {
+            stop();
+          }
+        }, { threshold: 0.02 });
+        heroObserver.observe(hero);
+      }
+
+      window.addEventListener('resize', resizeCanvas, { passive: true });
+      resizeCanvas();
+      if (!reduceMotion) {
+        running = true;
+        start();
+      }
+    }
+
+    // 3. Terminal replay
+    if (visual) {
+      const terminal = document.createElement('div');
+      terminal.className = 'terminal';
+      terminal.innerHTML = '<div class="term-bar"><i></i><i></i><i></i><span>ananthu@rhel-lab:~</span></div><pre class="term-body" aria-label="Example Linux lab terminal output"></pre>';
+      visual.prepend(terminal);
+
+      const output = terminal.querySelector('.term-body');
+      const lines = [
+        ['cmd', 'sudo lvextend -r -L +2G /dev/vg_data/lv_web'],
+        ['ok', 'Logical volume extended. Filesystem resized online.'],
+        ['cmd', 'getenforce'],
+        ['ok', 'Enforcing'],
+        ['cmd', 'sudo firewall-cmd --list-services'],
+        ['out', 'http https ssh'],
+        ['cmd', 'ping -c1 10.0.0.2'],
+        ['out', '64 bytes from 10.0.0.2: icmp_seq=1 ttl=64 time=0.41 ms'],
+        ['cmd', 'systemctl is-active nginx gunicorn'],
+        ['ok', 'active\\nactive']
+      ];
+
+      const addLine = (type, value) => {
+        const line = document.createElement('span');
+        line.className = type;
+        line.textContent = value;
+        output.append(line, document.createTextNode('\\n'));
+        return line;
+      };
+
+      if (reduceMotion) {
+        lines.forEach(([type, value]) => addLine(type, value));
+      } else {
+        const sleep = ms => new Promise(resolve => window.setTimeout(resolve, ms));
+        let cancelled = false;
+        const typeLoop = async () => {
+          while (!cancelled) {
+            output.textContent = '';
+            for (const [type, value] of lines) {
+              if (cancelled) return;
+              if (type !== 'cmd') {
+                addLine(type, value);
+                await sleep(450);
+              } else {
+                const line = addLine('cmd typing', '');
+                for (const character of value) {
+                  if (cancelled) return;
+                  line.textContent += character;
+                  await sleep(22 + Math.random() * 30);
+                }
+                line.classList.remove('typing');
+                await sleep(280);
+              }
+            }
+            await sleep(2600);
+          }
+        };
+        typeLoop();
+        window.addEventListener('pagehide', () => { cancelled = true; }, { once: true });
+      }
+    }
+
+    // 4. Rotating role text
+    const role = document.querySelector('.role');
+    const roles = [
+      'Cloud & Linux infrastructure',
+      'Linux system administration',
+      'AWS deployments',
+      'Networking & firewalls'
+    ];
+    if (role && !reduceMotion) {
+      let index = 0;
+      window.setInterval(() => {
+        role.classList.add('swap');
+        window.setTimeout(() => {
+          index = (index + 1) % roles.length;
+          role.textContent = roles[index];
+          role.classList.remove('swap');
+        }, 250);
+      }, 3200);
+    }
+
+    // 5. Stagger cards and pointer spotlight
+    document.querySelectorAll('.skills-grid, .projects-grid').forEach(grid => {
+      Array.from(grid.children).forEach((card, index) => {
+        card.style.transitionDelay = `${(index % 3) * 80}ms`;
+      });
+    });
+
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('pointermove', event => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${event.clientY - rect.top}px`);
+      }, { passive: true });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAnimations, { once: true });
+  } else {
+    initAnimations();
+  }
+})();
