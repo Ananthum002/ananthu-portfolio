@@ -1,117 +1,97 @@
-// script.js
-
 document.addEventListener('DOMContentLoaded', () => {
-    // Mobile Menu Toggle
-    const hamburger = document.querySelector('.hamburger');
-    const navLinks = document.querySelector('.nav-links');
-    const navLinksList = document.querySelectorAll('.nav-link');
+  const hamburger = document.querySelector('.hamburger');
+  const navLinks = document.querySelector('.nav-links');
+  const navLinkItems = document.querySelectorAll('.nav-link');
+  const navbar = document.getElementById('navbar');
 
-    if (hamburger) {
-        hamburger.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-            hamburger.querySelector('i').classList.toggle('fa-times');
-            hamburger.querySelector('i').classList.toggle('fa-bars');
-        });
-    }
-
-    // Close mobile menu when a link is clicked
-    navLinksList.forEach(link => {
-        link.addEventListener('click', () => {
-            navLinks.classList.remove('active');
-            hamburger.querySelector('i').classList.remove('fa-times');
-            hamburger.querySelector('i').classList.add('fa-bars');
-        });
+  // Mobile navigation
+  if (hamburger && navLinks) {
+    hamburger.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('active');
+      hamburger.setAttribute('aria-expanded', String(isOpen));
+      hamburger.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+      const icon = hamburger.querySelector('i');
+      if (icon) icon.textContent = isOpen ? '✕' : '☰';
     });
 
-    // Navbar Background on Scroll
-    const navbar = document.getElementById('navbar');
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
-            navbar.classList.add('scrolled');
-        } else {
-            navbar.classList.remove('scrolled');
+    navLinkItems.forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('active');
+      hamburger.setAttribute('aria-expanded', 'false');
+      hamburger.setAttribute('aria-label', 'Open navigation');
+      const icon = hamburger.querySelector('i');
+      if (icon) icon.textContent = '☰';
+    }));
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && navLinks.classList.contains('active')) {
+        navLinks.classList.remove('active');
+        hamburger.setAttribute('aria-expanded', 'false');
+        hamburger.setAttribute('aria-label', 'Open navigation');
+        const icon = hamburger.querySelector('i');
+        if (icon) icon.textContent = '☰';
+        hamburger.focus();
+      }
+    });
+  }
+
+  // Navbar appearance
+  const updateNavbar = () => {
+    if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 30);
+  };
+  window.addEventListener('scroll', updateNavbar, { passive: true });
+  updateNavbar();
+
+  // Reveal content as it enters the viewport
+  const revealItems = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          revealObserver.unobserve(entry.target);
         }
+      });
+    }, { threshold: 0.12 });
+    revealItems.forEach(item => revealObserver.observe(item));
+  } else {
+    revealItems.forEach(item => item.classList.add('active'));
+  }
+
+  // Highlight the current navigation section
+  const sections = document.querySelectorAll('main section[id]');
+  if ('IntersectionObserver' in window && sections.length) {
+    const sectionObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinkItems.forEach(link => {
+            const active = link.getAttribute('href') === `#${entry.target.id}`;
+            link.classList.toggle('active', active);
+          });
+        }
+      });
+    }, { rootMargin: '-25% 0px -60% 0px', threshold: 0 });
+    sections.forEach(section => sectionObserver.observe(section));
+  }
+
+  // Current year
+  const year = document.getElementById('year');
+  if (year) year.textContent = new Date().getFullYear();
+
+  // Contact form: mailto fallback so the form works without a backend.
+  const contactForm = document.getElementById('contact-form');
+  const formStatus = document.getElementById('form-status');
+  if (contactForm && formStatus) {
+    contactForm.addEventListener('submit', event => {
+      event.preventDefault();
+      if (!contactForm.reportValidity()) return;
+
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const subject = encodeURIComponent(`Portfolio message from ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+      formStatus.textContent = 'Opening your email application…';
+      window.location.href = `mailto:ananthumohan112002@gmail.com?subject=${subject}&body=${body}`;
     });
-
-    // Scroll Reveal Animation
-    const reveals = document.querySelectorAll('.reveal');
-
-    const revealOnScroll = () => {
-        const windowHeight = window.innerHeight;
-        const elementVisible = 100;
-
-        reveals.forEach(reveal => {
-            const elementTop = reveal.getBoundingClientRect().top;
-            if (elementTop < windowHeight - elementVisible) {
-                reveal.classList.add('active');
-            }
-        });
-    };
-
-    window.addEventListener('scroll', revealOnScroll);
-    revealOnScroll(); // Trigger on initial load
-
-    // Update Active Nav Link on Scroll
-    const sections = document.querySelectorAll('section');
-
-    window.addEventListener('scroll', () => {
-        let current = '';
-        const scrollY = window.pageYOffset;
-
-        sections.forEach(section => {
-            const sectionHeight = section.offsetHeight;
-            const sectionTop = section.offsetTop - 100; // Offset for navbar
-
-            if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
-                current = section.getAttribute('id');
-            }
-        });
-
-        navLinksList.forEach(link => {
-            link.classList.remove('active');
-            if (link.getAttribute('href').substring(1) === current) {
-                link.classList.add('active');
-            }
-        });
-    });
-
-    // Contact Form Handling
-    const contactForm = document.getElementById('contact-form');
-    const formStatus = document.getElementById('form-status');
-
-    if (contactForm) {
-        contactForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-
-            const btn = contactForm.querySelector('button');
-            const originalText = btn.innerHTML;
-
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
-            btn.disabled = true;
-
-            const formData = new FormData();
-            formData.append('entry.169047433', document.getElementById('name').value);
-            formData.append('entry.380060760', document.getElementById('email').value);
-            formData.append('entry.1967139030', document.getElementById('message').value);
-
-            fetch('https://docs.google.com/forms/u/0/d/e/1FAIpQLSfvDbW2QMf0_my2oISdHDQ3tH0bTM32Bh-8X92B8lBfWw_iEA/formResponse', {
-                method: 'POST',
-                mode: 'no-cors',
-                body: formData
-            }).then(() => {
-                formStatus.innerHTML = '<span class="status-success"><i class="fas fa-check-circle"></i> Message sent successfully! I will get back to you soon.</span>';
-                contactForm.reset();
-                btn.innerHTML = originalText;
-                btn.disabled = false;
-
-                setTimeout(() => {
-                    formStatus.innerHTML = '';
-                }, 5000);
-            }).catch(() => {
-                formStatus.innerHTML = '<span class="status-error" style="color: #ff6b6b;"><i class="fas fa-times-circle"></i> An error occurred. Please try again later.</span>';
-                btn.innerHTML = originalText;
-                btn.disabled = false;
-            });
-        });
-    }
+  }
 });
