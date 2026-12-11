@@ -53,7 +53,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Update Active Nav Link on Scroll
     const sections = document.querySelectorAll('section');
-    
+
     window.addEventListener('scroll', () => {
         let current = '';
         const scrollY = window.pageYOffset;
@@ -82,10 +82,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (contactForm) {
         contactForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            
+
             const btn = contactForm.querySelector('button');
             const originalText = btn.innerHTML;
-            
+
             btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
             btn.disabled = true;
 
@@ -103,33 +103,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 contactForm.reset();
                 btn.innerHTML = originalText;
                 btn.disabled = false;
-                
+
                 setTimeout(() => {
                     formStatus.innerHTML = '';
                 }, 5000);
-            }).catch(error => {
+            }).catch(() => {
                 formStatus.innerHTML = '<span class="status-error" style="color: #ff6b6b;"><i class="fas fa-times-circle"></i> An error occurred. Please try again later.</span>';
                 btn.innerHTML = originalText;
                 btn.disabled = false;
             });
         });
     }
-
-    // Dynamic Server Load Bars Animation
-    const loadBars = document.querySelectorAll('.load-bar .fill');
-    setInterval(() => {
-        loadBars.forEach(bar => {
-            // Randomly adjust the width to simulate server load
-            const currentWidth = parseFloat(bar.style.width);
-            const fluctuation = (Math.random() * 20) - 10; // -10% to +10%
-            let newWidth = currentWidth + fluctuation;
-            
-            // Constrain between 10% and 95%
-            if (newWidth < 10) newWidth = 10;
-            if (newWidth > 95) newWidth = 95;
-            
-            bar.style.width = `${newWidth}%`;
-            bar.style.transition = 'width 1s ease-in-out';
-        });
-    }, 2000);
 });
