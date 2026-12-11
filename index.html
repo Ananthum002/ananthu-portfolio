@@ -1,110 +1,184 @@
-Ananthu Mohan
-Home
-About
-Skills
-Projects
-Education
-Contact
-Cloud & Linux infrastructure
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0c1220">
+  <meta name="description" content="Ananthu Mohan — Linux, cloud infrastructure, AWS and DevOps portfolio.">
+  <title>Ananthu Mohan | Cloud & Linux Infrastructure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="animations.css">
+  <script src="script.js" defer></script>
+  <script src="animations.js" defer></script>
+</head>
+<body>
+  <header class="navbar" id="navbar">
+    <nav class="nav-container container" aria-label="Main navigation">
+      <a class="logo" href="#home">Ananthu<span>.</span></a>
+      <button class="hamburger" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav-links">
+        <i class="fas fa-bars" aria-hidden="true">☰</i>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a class="nav-link active" href="#home">Home</a></li>
+        <li><a class="nav-link" href="#about">About</a></li>
+        <li><a class="nav-link" href="#skills">Skills</a></li>
+        <li><a class="nav-link" href="#projects">Projects</a></li>
+        <li><a class="nav-link" href="#education">Education</a></li>
+        <li><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
 
-Ananthu Mohan
-MCA graduate with hands-on Linux, networking and cloud fundamentals. I build and secure lab environments, script routine tasks, and care about how systems behave when something goes wrong.
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="role">Cloud &amp; Linux infrastructure</p>
+        <p class="eyebrow">HELLO, I'M</p>
+        <h1 class="title">Ananthu<br><span>Mohan</span></h1>
+        <p class="description">MCA graduate with hands-on Linux, networking and cloud fundamentals. I build and secure lab environments, script routine tasks, and care about how systems behave when something goes wrong.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">View projects <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-secondary" href="resume.pdf" target="_blank" rel="noopener">View resume <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-meta"><span class="status-dot"></span> Open to infrastructure &amp; cloud opportunities</div>
+      </div>
 
-View projects  View resume
-Latest project
+      <div class="hero-visual">
+        <article class="lab-card">
+          <div class="lab-head">
+            <div><p>Latest project</p><h2>RHEL server hardening lab</h2></div>
+            <time datetime="2026-06">Jun 2026</time>
+          </div>
+          <ul class="lab-list">
+            <li><span class="lab-icon">▤</span><div><strong>Storage</strong><span>LVM volume grown live with zero downtime</span></div></li>
+            <li><span class="lab-icon">⌑</span><div><strong>Access control</strong><span>Apache running under SELinux enforcing mode</span></div></li>
+            <li><span class="lab-icon">⛨</span><div><strong>Firewall</strong><span>firewalld zones and TCP port forwarding</span></div></li>
+            <li><span class="lab-icon">⌘</span><div><strong>Networking</strong><span>Two-node lab with static addressing</span></div></li>
+          </ul>
+          <a class="lab-link" href="#projects">See project details <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </section>
 
-RHEL server hardening lab
-Jun 2026
-StorageLVM volume grown live with zero downtime
-Access controlApache running under SELinux enforcing mode
-Firewallfirewalld zones and TCP port forwarding
-NetworkingTwo-node lab with static addressing
-See project details 
-About
-I completed my Master of Computer Applications at CHMM College for Advanced Studies (2024–2026). I'm comfortable on the Linux command line, reading logs, and troubleshooting networking problems, and I write Python and Bash to automate the repetitive parts.
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header"><p class="section-kicker">A LITTLE ABOUT ME</p><h2>About</h2></div>
+        <div class="about-grid">
+          <div class="about-text">
+            <p>I completed my <strong>Master of Computer Applications</strong> at CHMM College for Advanced Studies (2024–2026). I'm comfortable on the Linux command line, reading logs, and troubleshooting networking problems, and I write Python and Bash to automate the repetitive parts.</p>
+            <p>My recent projects include a two-node RHEL lab covering LVM storage, SELinux, Apache and firewalld, and a web application deployed on AWS with Nginx and HTTPS. My research work looks at access control for data in cloud storage.</p>
+            <p>I'm looking for a role in infrastructure, cloud operations or DevSecOps where I can keep learning on real systems.</p>
+          </div>
+          <ul class="traits">
+            <li><span>↗</span> Analytical, with attention to detail</li>
+            <li><span>↗</span> Explains technical topics clearly to mixed teams</li>
+            <li><span>↗</span> Works independently and in teams</li>
+            <li><span>↗</span> Keen to learn DevOps tools and security practice</li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
-My recent projects include a two-node RHEL lab covering LVM storage, SELinux, Apache and firewalld, and a web application deployed on AWS with Nginx and HTTPS. My research work looks at access control for data in cloud storage. I'm looking for a role in infrastructure, cloud operations or DevSecOps where I can keep learning on real systems.
+    <section class="section alt" id="skills">
+      <div class="container">
+        <div class="section-header"><p class="section-kicker">TOOLS &amp; TECHNOLOGIES</p><h2>Skills</h2></div>
+        <div class="skills-grid">
+          <article class="card skill-category reveal"><h3>▣ Operating systems</h3><ul class="skill-list"><li>Linux (Ubuntu, CentOS/RHEL, Amazon Linux)</li><li>Command-line administration</li><li>Windows</li></ul></article>
+          <article class="card skill-category reveal"><h3>⌁ Networking</h3><ul class="skill-list"><li>IP addressing, TCP/IP</li><li>DNS, HTTP/HTTPS</li><li>Firewalls (firewalld, AWS security groups)</li></ul></article>
+          <article class="card skill-category reveal"><h3>⚙ System administration</h3><ul class="skill-list"><li>Server setup and configuration</li><li>Troubleshooting and log monitoring</li><li>LVM, SELinux, backup verification</li></ul></article>
+          <article class="card skill-category reveal"><h3>☁ Cloud and DevOps</h3><ul class="skill-list"><li>AWS (EC2, security groups, DNS)</li><li>Nginx, Gunicorn, HTTPS (Let's Encrypt)</li><li>Git/GitHub, Docker fundamentals</li></ul></article>
+          <article class="card skill-category reveal"><h3>⌨ Scripting</h3><ul class="skill-list"><li>Python (basics)</li><li>Bash/Shell (beginner)</li></ul></article>
+          <article class="card skill-category reveal"><h3>⛨ Security</h3><ul class="skill-list"><li>Access control concepts</li><li>Data encryption basics</li></ul></article>
+        </div>
+      </div>
+    </section>
 
- Analytical, with attention to detail
- Explains technical topics clearly to mixed teams
- Works independently and in teams
- Keen to learn DevOps tools and security practice
-Skills
- Operating systems
-Linux (Ubuntu, CentOS/RHEL, Amazon Linux)
-Command-line administration
-Windows
- Networking
-IP addressing, TCP/IP
-DNS, HTTP/HTTPS
-Firewalls (firewalld, AWS security groups)
- System administration
-Server setup and configuration
-Troubleshooting and log monitoring
-LVM, SELinux, backup verification
- Cloud and DevOps
-AWS (EC2, security groups, DNS)
-Nginx, Gunicorn, HTTPS (Let's Encrypt)
-Git/GitHub, Docker fundamentals
- Scripting
-Python (basics)
-Bash/Shell (beginner)
- Security
-Access control concepts
-Data encryption basics
-Projects
-Oct 2026
-Secure website deployment on AWS
-Deployed a Python web application as a public website on an AWS EC2 Amazon Linux 2023 instance, pulling code from GitHub and running it under systemd and Gunicorn so it starts on boot and restarts after failures.
-Configured Nginx as a reverse proxy and an AWS security group that exposes only ports 80 and 443, with SSH limited to a single IP and key-based login.
-Enabled HTTPS with a Let's Encrypt certificate and automated renewal through Certbot and cron, with an HTTP-to-HTTPS redirect and password-protected access.
-AWS EC2NginxGunicornsystemdLet's EncryptGit
-Jun 2026
-RHEL server hardening and storage lab
-Built a two-node RHEL/CentOS lab with static networking and LVM storage, including a live filesystem resize with zero downtime.
-Secured Apache under SELinux enforcing mode, fixing an access denial with semanage and restorecon instead of disabling SELinux.
-Configured firewalld service rules, a custom trust zone and TCP port forwarding, with kernel IP forwarding enabled.
-RHELLVMSELinuxfirewalld
-Jan 2026
-Sanitizable Access Control System (SACS)
-Proposed a cloud-storage access control design that addresses malicious data publishers who craft ciphertexts unauthorized users can still decrypt.
-Researched encryption-based access control for shared cloud data and protecting corporate intellectual property.
-Cloud securityAccess controlCryptography
-Dec 2025
-C-Farm Manager
-Developed an Android app for cattle management covering breeding, vaccination, milk production and health tracking.
-Designed and maintained the MySQL database and the backend data flows.
-AndroidMySQL
-Jan 2023
-Steganography data embedding tool
-Built an application that embeds confidential data inside digital images using custom encoding and decoding algorithms.
-PythonData security
- More on GitHub
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header"><p class="section-kicker">SELECTED WORK</p><h2>Projects</h2></div>
+        <div class="projects-grid">
+          <article class="card project-card reveal">
+            <div class="project-meta"><span class="project-icon">☁</span><time datetime="2026-10">Oct 2026</time></div>
+            <h3>Secure website deployment on AWS</h3>
+            <ul>
+              <li>Deployed a Python web application on an AWS EC2 Amazon Linux 2023 instance, pulling code from GitHub and running it under systemd and Gunicorn so it starts on boot and restarts after failures.</li>
+              <li>Configured Nginx as a reverse proxy and an AWS security group exposing only ports 80 and 443, with SSH limited to a single IP and key-based login.</li>
+              <li>Enabled HTTPS with a Let's Encrypt certificate and automated renewal through Certbot and cron, with an HTTP-to-HTTPS redirect and password-protected access.</li>
+            </ul>
+            <div class="tech-stack"><span>AWS EC2</span><span>Nginx</span><span>Gunicorn</span><span>systemd</span><span>Let's Encrypt</span><span>Git</span></div>
+          </article>
+          <article class="card project-card reveal">
+            <div class="project-meta"><span class="project-icon">▤</span><time datetime="2026-06">Jun 2026</time></div>
+            <h3>RHEL server hardening and storage lab</h3>
+            <ul>
+              <li>Built a two-node RHEL/CentOS lab with static networking and LVM storage, including a live filesystem resize with zero downtime.</li>
+              <li>Secured Apache under SELinux enforcing mode, fixing an access denial with semanage and restorecon instead of disabling SELinux.</li>
+              <li>Configured firewalld service rules, a custom trust zone and TCP port forwarding, with kernel IP forwarding enabled.</li>
+            </ul>
+            <div class="tech-stack"><span>RHEL</span><span>LVM</span><span>SELinux</span><span>firewalld</span></div>
+          </article>
+          <article class="card project-card reveal">
+            <div class="project-meta"><span class="project-icon">⛨</span><time datetime="2026-01">Jan 2026</time></div>
+            <h3>Sanitizable Access Control System (SACS)</h3>
+            <ul><li>Proposed a cloud-storage access control design that addresses malicious data publishers who craft ciphertexts unauthorized users can still decrypt.</li><li>Researched encryption-based access control for shared cloud data and protecting corporate intellectual property.</li></ul>
+            <div class="tech-stack"><span>Cloud security</span><span>Access control</span><span>Cryptography</span></div>
+          </article>
+          <article class="card project-card reveal">
+            <div class="project-meta"><span class="project-icon">▣</span><time datetime="2025-12">Dec 2025</time></div>
+            <h3>C-Farm Manager</h3>
+            <ul><li>Developed an Android app for cattle management covering breeding, vaccination, milk production and health tracking.</li><li>Designed and maintained the MySQL database and the backend data flows.</li></ul>
+            <div class="tech-stack"><span>Android</span><span>MySQL</span></div>
+          </article>
+          <article class="card project-card reveal">
+            <div class="project-meta"><span class="project-icon">⌘</span><time datetime="2023-01">Jan 2023</time></div>
+            <h3>Steganography data embedding tool</h3>
+            <ul><li>Built an application that embeds confidential data inside digital images using custom encoding and decoding algorithms.</li></ul>
+            <div class="tech-stack"><span>Python</span><span>Data security</span></div>
+          </article>
+        </div>
+        <p class="more"><a href="https://github.com/Ananthum002" target="_blank" rel="noopener">More on GitHub ↗</a></p>
+      </div>
+    </section>
 
-Education
-2024 – 2026
-Master of Computer Applications (MCA)
-CHMM College for Advanced Studies, Trivandrum | University of Kerala
+    <section class="section alt" id="education">
+      <div class="container">
+        <div class="section-header"><p class="section-kicker">ACADEMIC BACKGROUND</p><h2>Education</h2></div>
+        <div class="timeline">
+          <article class="tl-item reveal"><time>2024 – 2026</time><div><h3>Master of Computer Applications (MCA)</h3><p>CHMM College for Advanced Studies, Trivandrum | University of Kerala</p></div></article>
+          <article class="tl-item reveal"><time>2020 – 2023</time><div><h3>Bachelor of Computer Applications (BCA)</h3><p>CHMM College for Advanced Studies, Trivandrum | University of Kerala</p></div></article>
+        </div>
+      </div>
+    </section>
 
-2020 – 2023
-Bachelor of Computer Applications (BCA)
-CHMM College for Advanced Studies, Trivandrum | University of Kerala
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-header"><p class="section-kicker">LET'S CONNECT</p><h2>Contact</h2></div>
+        <div class="contact-content">
+          <div class="card contact-info">
+            <h3>Open to infrastructure and cloud roles</h3>
+            <p>Send a message or reach me directly. I usually reply within a couple of days.</p>
+            <ul class="contact-details">
+              <li><span class="icon-wrap">✉</span><div><span>Email</span><a class="email-link" href="mailto:ananthumohan112002@gmail.com">ananthumohan112002@gmail.com</a></div></li>
+              <li><span class="icon-wrap">☎</span><div><span>Phone</span><a href="tel:+917593957418">+91 7593957418</a></div></li>
+              <li><span class="icon-wrap">⌖</span><div><span>Location</span><strong>Kollam, Kerala, India</strong></div></li>
+            </ul>
+            <div class="social-links-box"><a class="btn btn-social" href="https://github.com/Ananthum002" target="_blank" rel="noopener">GitHub ↗</a></div>
+          </div>
+          <form class="card contact-form" id="contact-form">
+            <div class="input-group"><input id="name" name="name" type="text" placeholder=" " autocomplete="name" required><label for="name">Your name</label></div>
+            <div class="input-group"><input id="email" name="email" type="email" placeholder=" " autocomplete="email" required><label for="email">Your email</label></div>
+            <div class="input-group"><textarea id="message" name="message" placeholder=" " rows="5" required></textarea><label for="message">Message</label></div>
+            <button class="btn btn-primary submit-btn" type="submit">Send message <span aria-hidden="true">→</span></button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
 
-Contact
-Open to infrastructure and cloud roles
-Send a message or reach me directly. I usually reply within a couple of days.
-
-Emailananthumohan112002@gmail.com
-Phone+91 7593957418
-LocationKollam, Kerala, India
- LinkedIn  GitHub  Instagram
- 
-Your name
- 
-Your email
- 
-
-Message
-Send message 
-© 2026 Ananthu Mohan
-
+  <footer><div class="container footer-content"><p>© <span id="year">2026</span> Ananthu Mohan</p><a class="to-top" href="#home" aria-label="Back to top">↑</a></div></footer>
+</body>
+</html>
